@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Para mi niña hermosa 🌹</title>
+    <style>
+        body { margin: 0; background: #000; overflow: hidden; }
+        #titulo { 
+            position: absolute; top: 20px; width: 100%; 
+            text-align: center; color: #ffda00; 
+            font-family: 'Georgia', serif; font-size: 1.5rem; z-index: 100; 
+        }
+    </style>
+</head>
+<body>
+    <div id="titulo">Mi rosa es más bonita... 🌹</div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+        const roseGeometry = new THREE.ParametricGeometry((u, v, target) => {
+            const n = 5; 
+            const theta = u * Math.PI * 2 * 4;
+            const phi = (v * Math.PI) / 2;
+            const r = Math.sin(n * theta) * Math.sin(phi);
+            const x = r * Math.cos(theta) * Math.sin(phi);
+            const y = r * Math.sin(theta) * Math.sin(phi);
+            const z = Math.cos(phi) + (u * 1.5);
+            target.set(x * 5, y * 5, z * 2);
+        }, 100, 100);
+
+        const material = new THREE.MeshPhongMaterial({ 
+            color: 0xffd700, shininess: 100, side: THREE.DoubleSide 
+        });
+        const flower = new THREE.Mesh(roseGeometry, material);
+        flower.rotation.x = -Math.PI / 2;
+        scene.add(flower);
+
+        scene.add(new THREE.PointLight(0xffffff, 1, 100).position.set(10, 10, 10));
+        scene.add(new THREE.AmbientLight(0x404040, 2));
+
+        camera.position.set(0, 5, 15);
+        camera.lookAt(0, 5, 0);
+
+        function animate() { 
+            requestAnimationFrame(animate); 
+            flower.rotation.z += 0.005; 
+            renderer.render(scene, camera); 
+        }
+        
+        window.addEventListener('resize', () => { 
+            camera.aspect = window.innerWidth / window.innerHeight; 
+            camera.updateProjectionMatrix(); 
+            renderer.setSize(window.innerWidth, window.innerHeight); 
+        });
+        
+        animate();
+    </script>
+</body>
+</html>
